@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лаба1</title>
+    <h:outputStylesheet name="css/style.css" />
+    <style>
+        :root {
+            --bg: #0f1724;
+            --accent1: #06b6d4;
+            --accent2: #7c3aed;
+            --accent3: #f59e0b;
+            --accent4: #10b981;
+            --light: #fff;
+            font-family: Inter, system-ui, sans-serif;
+        }
+
+        /* Основной контейнер header */
+        .header-elements {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px 40px;
+            position: relative; /* Для абсолютного позиционирования кнопки */
+            min-height: 120px; /* Чтобы было место для кнопки */
+        }
+
+        /* Абсолютное позиционирование кнопки */
+        .nav-button-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+
+        /* Уменьшенная версия кнопки для угла */
+        .btn-3d {
+            background: none;
+            border: none;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .inner {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            height: 70px;    /* Компактный размер */
+            width: 100px;    /* Компактный размер */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transform-style: preserve-3d;
+            transition: all 0.4s cubic-bezier(0.18, 0.9, 0.32, 1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-3d:hover .inner {
+            transform: rotateX(10deg) rotateY(-8deg) translateY(-4px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-3d:active .inner {
+            transform: translateY(2px) scale(0.95);
+        }
+
+        .label {
+            font-weight: 600;
+            font-size: 12px; /* Меньше для компактности */
+            color: var(--light);
+        }
+
+        .nav-svg {
+            width: 24px;    /* Меньше для компактности */
+            height: 24px;   /* Меньше для компактности */
+            fill: var(--light);
+            transition: all 0.4s ease;
+            filter: drop-shadow(0 0 0 transparent);
+        }
+
+        .btn-1 .inner {
+            background: linear-gradient(145deg, #61892F, #86C323);
+        }
+
+        .btn-1:hover .nav-svg {
+            transform: scale(1.2) rotate(8deg);
+            fill: #fffbeb;
+            filter: drop-shadow(0 0 8px #86C323);
+        }
+
+        /* Центральный контент */
+        .header-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        .header-container > * {
+            margin: 4px 0;
+        }
+
+        .header-container h1 {
+            margin-bottom: 8px;
+            font-size: 1.8rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        /* Анимации */
+        .pulse {
+            animation: pulse 0.5s ease, glow 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 0 transparent); }
+            50% { filter: drop-shadow(0 0 10px currentColor); }
+            100% { filter: drop-shadow(0 0 0 transparent); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-button-container {
+                top: 15px;
+                left: 15px;
+            }
+
+            .inner {
+                height: 60px;
+                width: 85px;
+            }
+
+            .nav-svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .label {
+                font-size: 11px;
+            }
+
+            .header-container h1 {
+                font-size: 1.4rem;
+            }
+
+            .header-elements {
+                padding: 15px 20px;
+                min-height: 100px;
+            }
+        }
+    </style>
+
+</h:head>
+<h:body>
+
+    <f:event type="preRenderView" listener="#{userBeanReactive.initializeSession}" />
+
+    <header>
+        <div class="header-elements">
+            <div class="nav-button-container">
+                <h:link outcome="main" styleClass="nav-link">
+                    <button class="btn-3d btn-1" type="button">
+                        <div class="inner">
+                            <object data="#{resource['svg:play-icon.svg']}"
+                                    type="image/svg+xml"
+                                    class="nav-svg"
+                                    style="width: 50px; height: 50px;">
+                            </object>
+                            <div class="label">BACK</div>
+                        </div>
+                    </button>
+                </h:link>
+            </div>
+            <div class="header-container">
+                <h1>Лабораторная работа №1</h1>
+                <p><span class="pretext">Группа:</span> <span class="article-text">P3209</span></p>
+                <p><span class="pretext">Вариант:</span> <span class="article-text">12351</span></p>
+                <p><span class="pretext">Выполнил:</span> <a href="https://t.me/houp_lo">Фадин Константин Алексеевич</a></p>
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+        <div class="main-section">
+            <section class="input-section">
+                <h2>Ввод данных</h2>
+                <h:form id="input-form" prependId="false" styleClass="jsf-form">
+                    <div class="x-container">
+                        <label class="form-text">Координата X:</label>
+                        <div class="radio-group">
+                            <h:selectOneRadio value="#{pointBeanReactive.x}" styleClass="x-radio-group" id="x">
+                                <f:selectItem itemValue="-5" itemLabel="-5"  />
+                                <f:selectItem itemValue="-4" itemLabel="-4"  />
+                                <f:selectItem itemValue="-3" itemLabel="-3" />
+                                <f:selectItem itemValue="-2" itemLabel="-2"  />
+                                <f:selectItem itemValue="-1" itemLabel="-1"  />
+                                <f:selectItem itemValue="0" itemLabel="0" />
+                                <f:selectItem itemValue="1" itemLabel="1" />
+                                <f:selectItem itemValue="2" itemLabel="2"  />
+                                <f:selectItem itemValue="3" itemLabel="3"  />
+                            </h:selectOneRadio>
+                        </div>
+                        <label for="y-input" class="form-text">Координата Y:</label>
+                        <h:inputText id="y-input" value="#{pointBeanReactive.y}"
+                                     styleClass="x-input-field"
+                                     placeholder="Диапазон (-3;3)"
+                                     oninput="validateYField(this.value)">
+                            <f:ajax event="blur" execute="@this" render="y-message"/>
+                        </h:inputText>
+                        <h:message id="error-message" for="y-input" styleClass="error-message" showDetail="false"/>
+                    </div>
+
+                    <label for="r-input" class="form-text">Радиус R:</label>
+                    <div class="commandlink-group">
+                        <div class="r-form">
+                            <h:inputHidden id="hiddenRValue" value="#{pointBeanReactive.r}"/>
+                            <h:commandLink value="1" action="#{pointBeanReactive.setR(1)}">
+                                <f:ajax execute="@this" render="hiddenRValue"
+                                        onevent="handleRedraw"/>
+                            </h:commandLink>
+                            <h:commandLink value="1.5" action="#{pointBeanReactive.setR(1.5)}">
+                                <f:ajax execute="@this" render="hiddenRValue"
+                                        onevent="handleRedraw"/>
+                            </h:commandLink>
+                            <h:commandLink value="2" action="#{pointBeanReactive.setR(2)}">
+                                <f:ajax execute="@this" render="hiddenRValue"
+                                        onevent="handleRedraw"/>
+                            </h:commandLink>
+                            <h:commandLink value="2.5" action="#{pointBeanReactive.setR(2.5)}">
+                                <f:ajax execute="@this" render="hiddenRValue" onevent="handleRedraw"/>
+                            </h:commandLink>
+                            <h:commandLink value="3" action="#{pointBeanReactive.setR(3)}">
+                                <f:ajax execute="@this" render="hiddenRValue"
+                                        onevent="handleRedraw"/>
+                            </h:commandLink>
+                        </div>
+                    </div>
+                    <div class="for-button">
+
+                        <p:commandButton value="Проверить"
+                                         action="#{pointBeanReactive.checkPoint}"
+                                         ajax="true"
+                                         id="check-btn"
+                                         styleClass="input-section-button"
+                                         process="@form"
+                                         oncomplete="scheduleUpdate()"/>
+                    </div>
+
+                    <p:remoteCommand name="updateUIAndDrawPoint"
+                                     action="#{pointBeanReactive.processAsyncResult}"
+                                     update="lastX lastY lastR lastHit status results-table"
+                                     oncomplete="drawNewPoint()"/>
+
+
+
+                    <h:inputHidden id="lastX" value="#{pointBeanReactive.lastX}"/>
+                    <h:inputHidden id="lastY" value="#{pointBeanReactive.lastY}"/>
+                    <h:inputHidden id="lastR" value="#{pointBeanReactive.lastR}"/>
+                    <h:inputHidden id="lastHit" value="#{pointBeanReactive.lastHit}"/>
+                    <h:inputHidden id="status" value="#{pointBeanReactive.status}"/>
+                </h:form>
+            </section>
+
+            <section class="graph-section">
+                <h2>Декартова система координат</h2>
+                <div class="canvas-container">
+                    <canvas id="coordinate-plane" width="400" height="400"></canvas>
+                </div>
+            </section>
+        </div>
+        <section class="result-section">
+            <h2>Записи попыток</h2>
+            <div class="table-container">
+                <h:dataTable value="#{userBeanReactive.getResultsHistory()}" var="result"
+                             styleClass="result-table" headerClass="table-header" id="results-table">
+                    <h:column>
+                        <f:facet name="header">X</f:facet>
+                        #{result.x}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Y</f:facet>
+                        #{result.y}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">R</f:facet>
+                        #{result.r}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Статус</f:facet>
+                        <h:outputText value="#{result.hit ? 'Попадание' : 'Промах'}"
+                                      styleClass="#{result.hit ? 'success' : 'fail'}" />
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Время запроса</f:facet>
+                        #{result.currentTime}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Время выполнения (ms)</f:facet>
+                        #{result.executionTime}
+                    </h:column>
+                </h:dataTable>
+            </div>
+        </section>
+
+
+    </main>
+
+    <h:outputScript name="js/script.js" />
+
+    <footer>
+        <p>© 2025 Все права защищены.</p>
+    </footer>
+
+    <div id="notification-container">
+        <div id="notification">
+            <div id="notification-message"></div>
+            <button id="notification-close">OK</button>
+        </div>
+    </div>
+</h:body>
+</html>

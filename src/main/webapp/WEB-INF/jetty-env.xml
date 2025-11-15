@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Configure PUBLIC "-//Jetty//Configure//EN"
+        "https://www.eclipse.org/jetty/configure_10_0.dtd">
+<Configure class="org.eclipse.jetty.webapp.WebAppContext">
+    <New id="weld" class="org.eclipse.jetty.plus.jndi.EnvEntry">
+        <Arg></Arg>
+        <Arg>org.jboss.weld.environment.container.initialized</Arg>
+        <Arg type="java.lang.Boolean">true</Arg>
+        <Arg type="boolean">true</Arg>
+    </New>
+</Configure>

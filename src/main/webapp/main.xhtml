@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Лаба1</title>
+    <h:outputStylesheet name="css/styleclock.css" />
+    <style>
+        :root {
+            --bg: #0f1724;
+            --accent1: #06b6d4;
+            --accent2: #7c3aed;
+            --accent3: #f59e0b;
+            --accent4: #10b981;
+            --light: #fff;
+            font-family: Inter, system-ui, sans-serif;
+        }
+
+        .nav-button-container {
+            position: absolute;
+            bottom: 40px;
+            right: 40px;
+            z-index: 1000;
+        }
+
+        .btn-3d {
+            background: none;
+            border: none;
+            perspective: 1000px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .inner {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            height: 130px;
+            width: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transform-style: preserve-3d;
+            transition: transform 0.4s cubic-bezier(0.18, 0.9, 0.32, 1), box-shadow 0.3s;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-3d:hover .inner {
+            transform: rotateX(12deg) rotateY(-10deg) translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .btn-3d:active .inner {
+            transform: translateY(2px) scale(0.97);
+        }
+
+        .label {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--light);
+        }
+
+        .nav-svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--light);
+            transition: transform 0.6s ease, fill 0.3s ease, filter 0.4s ease;
+            filter: drop-shadow(0 0 0 transparent);
+        }
+
+        .btn-1 .inner {
+            background: linear-gradient(145deg, #5a3d00, #f59e0b);
+        }
+
+        .btn-1:hover .nav-svg {
+            transform: scale(1.3) rotate(10deg);
+            fill: #f59e0b;
+            filter: drop-shadow(0 0 10px #f59e0b);
+        }
+
+        .pulse {
+            animation: pulse 0.5s ease, glow 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.25); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes glow {
+            0% { filter: drop-shadow(0 0 0 transparent); }
+            50% { filter: drop-shadow(0 0 14px currentColor); }
+            100% { filter: drop-shadow(0 0 0 transparent); }
+        }
+
+        .nav-link {
+            text-decoration: none;
+            display: block;
+        }
+    </style>
+</h:head>
+<h:body>
+    <header>
+        <div class="header-container">
+            <h1>Лабораторная работа №1</h1>
+            <p><span class="pretext">Группа:</span> <span class="article-text">P3209</span></p>
+            <p><span class="pretext">Вариант:</span> <span class="article-text">12351</span></p>
+            <p><span class="pretext">Выполнил:</span> <a href="https://t.me/houp_lo">Фадин Константин Алексеевич</a></p>
+        </div>
+    </header>
+
+    <div style="width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center;">
+        <h:form id="clockForm">
+            <h:inputHidden id="timeData" value="#{clockBean.displayData}"/>
+            <h:commandButton id="updateClockBtn" style="display: none;">
+                <f:ajax execute="@this" listener="#{clockBean.updateTime}"
+                        render="clockDisplay"
+                        onevent="function(data) { if (data.status === 'success') forceClockUpdate(); }"/>
+            </h:commandButton>
+
+            <h:commandButton id="powerBtn" style="display: none;" action="#{clockBean.toggleClock}">
+                <f:ajax execute="@this" render="clockDisplay"/>
+            </h:commandButton>
+
+            <h:panelGroup id="clockDisplay">
+                <div class="#{clockBean.clockOn ? 'clock' : 'clock off'}">
+                    <object type="image/svg+xml" data="#{resource['svg:noise.svg']}"
+                            style="position: absolute; width: 100%; height: 100%; pointer-events: none; opacity: 0.12;">
+                    </object>
+
+                    <div class="shadow"></div>
+
+                    <div class="base-container"><div class="base"><div></div></div></div>
+                    <div class="small-outer-pipe">
+                        <div class="small-inner-pipe"></div>
+                    </div>
+                    <div class="outer-pipe">
+                        <div class="inner-pipe"></div>
+                    </div>
+                    <div class="pipe-accents">
+                        <div class="top-tube"></div>
+                        <div class="tube-holders">
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                            <div></div>
+                        </div>
+                        <div class="top"></div>
+                        <div class="topinset"></div>
+                        <div class="left"><div></div><div></div><div></div></div>
+                        <div class="right"><div></div><div></div><div></div></div>
+                        <div class="bottom-left"></div>
+                        <div class="bottom-right"></div>
+                    </div>
+
+                    <div class="display">
+                        <div class="row">
+                            <div class="col"><div>8</div><div id="char01">0</div><div id="char02">0</div></div>
+                            <div class="col"><div>8</div><div id="char11">0</div><div id="char12">0</div></div>
+                        </div>
+                        <div class="row">
+                            <div class="col"><div>8</div><div id="char21">0</div><div id="char22">0</div></div>
+                            <div class="col"><div>8</div><div id="char31">0</div><div id="char32">0</div></div>
+                        </div>
+                        <div style="height: 0.2em;"></div>
+                        <div class="small-row">
+                            <div class="row">
+                                <div class="col"><div>8</div><div id="char41">0</div><div id="char42">0</div></div>
+                                <div class="col"><div>8</div><div id="char51">0</div><div id="char52">0</div></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col"><div>8</div><div id="char61">0</div><div id="char62">0</div></div>
+                            <div class="col"><div>8</div><div id="char71">0</div><div id="char72">0</div></div>
+                        </div>
+                        <div class="row">
+                            <div class="col"><div>8</div><div id="char81">0</div><div id="char82">0</div></div>
+                            <div class="col"><div>8</div><div id="char91">0</div><div id="char92">0</div></div>
+                        </div>
+                        <div class="row">
+                            <div class="col"><div>8</div><div id="char101">0</div><div id="char102">0</div></div>
+                            <div class="col"><div>8</div><div id="char111">0</div><div id="char112">0</div></div>
+                        </div>
+                    </div>
+
+                    <div class="glass-tube"></div>
+                    <div class="hex">
+                        <div class="overlay"></div>
+                    </div>
+
+                    <div class="tube-base-container">
+                        <div class="wires"><div></div><div></div></div>
+                        <div class="tube-base"></div>
+                        <div class="rods">
+                            <div class="left-rod"></div>
+                            <div class="center-rod"></div>
+                            <div class="right-rod"></div>
+                        </div>
+                        <div class="tube-btm"></div>
+                    </div>
+
+                    <div class="power-cord">
+                        <div></div>
+                        <div></div>
+                    </div>
+
+                    <div class="button" onclick="toggleClockPower()">
+                        <div></div>
+                    </div>
+                </div>
+            </h:panelGroup>
+        </h:form>
+    </div>
+
+    <div class="nav-button-container">
+        <h:link outcome="index" styleClass="nav-link">
+            <button class="btn-3d btn-1" type="button">
+                <div class="inner">
+                    <object data="#{resource['svg:play-icon.svg']}"
+                            type="image/svg+xml"
+                            class="nav-svg"
+                            style="width: 50px; height: 50px;">
+                    </object>
+                    <div class="label">START</div>
+                </div>
+            </button>
+        </h:link>
+    </div>
+
+    <h:outputScript name="js/scriptclock.js"/>
+    <script>
+        setInterval(function() {
+            var updateBtn = document.querySelector('[id*="updateClockBtn"]');
+            if (updateBtn) updateBtn.click();
+        }, 12000);
+
+        function toggleClockPower() {
+            var btn = document.querySelector('[id*="powerBtn"]');
+            var updateBtn = document.querySelector('[id*="updateClockBtn"]');
+            if (btn){
+                btn.click();
+                setTimeout(function() {
+                    if (updateBtn) {
+                        updateBtn.click();
+                    }
+                }, 50);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTimeAndDate();
+
+
+            const navButton = document.querySelector('.btn-1');
+            const navSvg = document.querySelector('.nav-svg');
+
+            if (navButton) {
+                navButton.addEventListener('click', () => {
+                    navSvg.classList.add('pulse');
+                    setTimeout(() => navSvg.classList.remove('pulse'), 500);
+                });
+            }
+        });
+    </script>
+</h:body>
+</html>
